@@ -6,7 +6,7 @@
 A free, open-source calculator for how much spending money to take on holiday: food, drinks, activities, shopping and
 local transport. Flights and accommodation are left out. Built with React, TypeScript, Vite and Tailwind.
 
-**[Live Demo](https://carmeloabramo.github.io/holiday-spending-calculator/)** (not deployed yet) |
+**[Live Demo](https://carmeloabramo.github.io/holiday-spending-calculator/)** |
 **[Wealthy Parrot Blog](https://www.wealthyparrot.com/)**
 
 ## The formula
