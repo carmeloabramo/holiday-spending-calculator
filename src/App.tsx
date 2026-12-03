@@ -4,6 +4,7 @@ import { DEFAULT_BUFFER_PERCENT } from './types/holiday';
 import { parseForm } from './utils/validation';
 import { calculateSinkingFund, calculateSpendingMoney, calculateTripTotal } from './utils/holiday-calculations';
 import { useEmbedMode } from './hooks/useEmbedMode';
+import { useAutoResize } from './hooks/useAutoResize';
 import { HolidayForm } from './components/HolidayForm';
 import { ResultsDisplay } from './components/ResultsDisplay';
 
@@ -26,6 +27,7 @@ const INITIAL_VALUES: FormValues = {
 function App() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const { isEmbedded } = useEmbedMode();
+  useAutoResize(isEmbedded);
 
   useEffect(() => {
     if (isEmbedded) {

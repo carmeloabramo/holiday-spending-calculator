@@ -48,16 +48,24 @@ average, you type your own rate (€1 = £x) and the euro figure is converted wi
 ## Embed
 
 ```html
-<iframe
+<iframe id="wp-holiday-calc"
   src="https://carmeloabramo.github.io/holiday-spending-calculator/?embed=true"
-  width="100%"
-  height="900"
-  frameborder="0"
-  title="Holiday Spending Money Calculator">
-</iframe>
+  width="100%" height="1550" frameborder="0" scrolling="no" style="border:0;display:block"
+  title="Holiday Spending Money Calculator"></iframe>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://carmeloabramo.github.io') return;
+    var d = e.data;
+    if (!d || d.type !== 'wealthyparrot:resize' || d.id !== 'holiday-spending-calculator') return;
+    var f = document.getElementById('wp-holiday-calc');
+    if (f && d.height > 0) f.style.height = d.height + 'px';
+  });
+</script>
 ```
 
-`?embed=true` hides the header and footer.
+`?embed=true` hides the header and footer. In embed mode the app posts its height to the parent page whenever
+its content changes, and the script resizes the iframe to fit. Without the script, the iframe keeps its fixed
+`height`.
 
 ## Development
 
